@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Leny!</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(to bottom, #f0e6ff, #ffe6f7);
+            overflow-x: hidden;
+            position: relative;
+        }
+        /* Animated Sakura Trees Background */
+        .sakura-trees {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiB2aWV3Qm94PSIwIDAgMTAwMCAxMDAwIiBmaWxsPSJub25lIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPgo8ZGVmcz4KICA8Z2lkIGlkPSJ0cmVlIj4KICAgIDxyZWN0IHdpZHRoPSI1MCIgaGVpZ2h0PSIxNTAiIGZpbGw9IiM4YjQ1M2EiLz4KICAgIDxjaXJjbGUgY3g9IjI1IiBjeT0iNDAiIHI9IjMwIiBmaWxsPSIjZmZkOWVhIi8+CiAgICA8Y2lyY2xlIGN4PSIyNSIgY3k9IjQwIiByPSIxNSIgZmlsbD0iI2ZmOWNhZSIvPgogIDwvZz4KPC9kZWZzPgo8dXNlIHhMPSIxMDAiIHk9IjUwMCIgaHJlZj0iI3RyZWUiLz4KPHVzZSB4PSIzMDAiIHk9IjQ1MCIgaHJlZj0iI3RyZWUiLz4KPHVzZSB4PSI2MDAiIHk9IjUwMCIgaHJlZj0iI3RyZWUiLz4KPHVzZSB4PSI4MDAiIHk9IjQ3MCIgaHJlZj0iI3RyZWUiLz4KPHVzZSB4PSIyMDAiIHk9IjUyMCIgaHJlZj0iI3RyZWUiLz4KPHVzZSB4PSI0NTAiIHk9IjQ4MCIgaHJlZj0iI3RyZWUiLz4KPHVzZSB4PSI3MDAiIHk9IjUwMCIgaHJlZj0iI3RyZWUiLz4KPHVzZSB4PSI5MDAiIHk9IjQ5MCIgaHJlZj0iI3RyZWUiLz4KPHVzZSB4PSIwIiB5PSI1MDAiIGhyZWY9IiN0cmVlIi8+Cjwvc3ZnPg==') no-repeat center;
+            background-size: cover;
+            z-index: -1;
+            opacity: 0.8;
+            animation: tree-sway 10s ease-in-out infinite; /* Gentle swaying animation */
+        }
+        @keyframes tree-sway {
+            0%, 100% { transform: translateX(0px) rotate(0deg); }
+            25% { transform: translateX(5px) rotate(0.5deg); }
+            50% { transform: translateX(-5px) rotate(-0.5deg); }
+            75% { transform: translateX(3px) rotate(0.3deg); }
+        }
+        /* Refined Sakura Blossoms Animation Falling from Branches */
+        .sakura {
+            position: absolute;
+            top: 100px; /* Start from tree branch level */
+            width: 15px;
+            height: 15px;
+            background: url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTUiIGhlaWdodD0iMTUiIHZpZXdCb3g9IjAgMCAxNSAxNSIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPGNpcmNsZSBjeD0iNy41IiBjeT0iNy41IiByPSI3LjUiIGZpbGw9IiNmZmQ5ZWEiLz4KPGNpcmNsZSBjeD0iNy41IiBjeT0iNy41IiByPSI0IiBmaWxsPSIjZmY5Y2FlIi8+Cjwvc3ZnPg==') no-repeat center;
+            animation: fall-from-tree linear infinite, sway ease-in-out infinite;
+        }
+        .sakura.large { width: 25px; height: 25px; }
+        .sakura.small { width: 10px; height: 10px; }
+        @keyframes fall-from-tree {
+            0% { transform: translateY(0px) rotate(0deg); opacity: 1; } /* Start from tree */
+            100% { transform: translateY(calc(100vh - 100px)) rotate(360deg); opacity: 0; } /* Fall to bottom */
+        }
+        @keyframes sway {
+            0%, 100% { transform: translateX(0px); }
+            50% { transform: translateX(10px); }
+        }
+        /* Page Styles */
+        .page {
+            display: none;
+            padding: 20px;
+            text-align: center;
+            min-height: 100vh;
+            position: relative;
+            z-index: 1;
+        }
+        .page.active { display: block; }
+        .wishes { font-size: 1.2em; line-height: 1.6; margin: 20px auto; max-width: 600px; }
+        .cake {
+            width: 300px;
+            height: 200px;
+            margin: 20px auto;
+            background: url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMzAwIiBoZWlnaHQ9IjIwMCIgdmlld0JveD0iMCAwIDMwMCAyMDAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxyZWN0IHdpZHRoPSIzMDAiIGhlaWdodD0iMjAwIiBmaWxsPSIjZmZmZmZmIi8+Cjx0ZXh0IHg9IjE1MCIgeT0iMTAwIiBmb250LXNpemU9IjMwIiBmaWxsPSIjMDAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5IYXBweSBCaXJ0aGRheSwgTGVueSE8L3RleHQ+Cjwvc3ZnPg==') no-repeat center;
+            position: relative;
+        }
+        .candle {
+            position: absolute;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 10px;
+            height: 50px;
+            background: #fff;
+            border-radius: 5px;
+        }
+        .flame {
+            position: absolute;
+            top: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 10px;
+            height: 20px;
+            background: #ff4500;
+            border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+            animation: flicker 1s infinite alternate;
+        }
+        @keyframes flicker {
+            0% { transform: translateX(-50%) scaleY(1); }
+            100% { transform: translateX(-50%) scaleY(0.8); }
+        }
+        /* Swipe Indicator */
+        .swipe-indicator {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 1em;
+            color: #ff69b4;
+            opacity: 0.7;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body>
+    <!-- Animated Sakura Trees Background -->
+    <div class="sakura-trees"></div>
+
+    <!-- Refined Sakura Blossoms Generator (JS) -->
+    <script>
+        function createSakura() {
+            const sakura = document.createElement('div');
+            sakura.className = 'sakura';
+            // Randomize size
+            if (Math.random() > 0.7) sakura.classList.add('large');
+            else if (Math.random() > 0.4) sakura.classList.add('small');
+            sakura.style.left = Math.random() * 100 + 'vw';
+            sakura.style.animationDuration = (Math.random() * 5 + 5) + 's';
+            sakura.style.animationDelay = Math.random() * 5 + 's';
+            document.body.appendChild(sakura);
+            setTimeout(() => sakura.remove(), 15000);
+        }
+        setInterval(createSakura, 300); // More frequent for refinement
+    </script>
+
+    <!-- Swipe Indicator -->
+    <div class="swipe-indicator">Swipe left or right to navigate pages</div>
+
+    <!-- Page 1: Wishes -->
+    <div id="page1" class="page active">
+        <h1>Heartfelt Wishes</h1>
+        <div class="wishes">
+            Dear Leny, my beloved bestie,<br><br>
+            On your special day, I want to shower you with all the love and joy you deserve. May this year bring you endless adventures, laughter that echoes through the halls of our memories, and dreams that blossom like the sakura around us. You're the spark that lights up my world, the confidante who turns ordinary moments into magic. Here's to more inside jokes, late-night talks, and unbreakable bonds. Happy Birthday, Leny! You're cherished beyond words.<br><br>
+            With all my heart,<br>
+            𝑳𝒆𝒚𝒗𝒂𝒏𖹭ꨄ︎
+        </div>
+    </div>
+
+    <!-- Page 2: Cake Cutting -->
+    <div id="page2" class="page">
+        <h1>Cake Cutting Time!</h1>
+        <div class="wishes">
+            Imagine the moment, Leny—surrounded by friends and family, the room filled with cheers and laughter. You raise the knife, slice into the delicious cake, and make your wish come true. May this birthday be as sweet as the first bite, filled with joy and unforgettable memories. Happy Birthday, Leny! 🎂✨<br><br>
+            With all my heart,<br>
+            𝑳𝒆𝒚𝒗𝒂𝒏𖹭ꨄ︎
+        </div>
+    </div>
+
+    <script>
+        let currentPage = 1;
+        const totalPages = 2;
+        let startX = 0;
+        let startY = 0;
+        let startTime = 0;
+
+        // Touch start
+        document.addEventListener('touchstart', (e) => {
+            startX = e.touches[0].clientX;
+            startY = e.touches[0].clientY;
+            startTime = Date.now();
+        });
+
+        // Touch end
+        document.addEventListener('touchend', (e) => {
+            const endX = e.changedTouches[0].clientX;
+            const endY = e.changedTouches[0].clientY;
+            const endTime = Date.now();
+            const deltaX = startX - endX;
+            const deltaY = startY - endY;
+            const deltaTime = endTime - startTime;
+
+            // Check for swipe (minimum distance and time)
+            if (Math.abs(deltaX) > 50 && deltaTime < 500 && Math.abs(deltaY) < 100) {
+                if (deltaX > 0) {
+                    // Swipe left: next page
+                    showPage(currentPage < totalPages ? currentPage + 1 : 1);
+                } else {
+                    // Swipe right: previous page
+                    showPage(currentPage > 1 ? currentPage - 1 : totalPages);
+                }
+            }
+        });
+
+        function showPage(pageNum) {
+            currentPage = pageNum;
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.getElementById('page' + pageNum).classList.add('active');
+        }
+    </script>
+</body>
+</html>
